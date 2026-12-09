@@ -1,8 +1,8 @@
 # native-client
 
-Native Client [![Build Status](https://travis-ci.org/andy-portmen/native-client.svg?branch=master)](https://travis-ci.org/andy-portmen/native-client)
+Native Client
 
-This [NodeJS](https://nodejs.org/)-based small client helps the following extensions to communicate with your operating system. To see the latest log visit [travis-ci.org](https://travis-ci.org/andy-portmen/native-client).
+This [NodeJS](https://nodejs.org/)-based small client helps the following extensions to communicate with your operating system.
 
 1. Open in Firefox [open Firefox browser with provided URL]
 1. Open in Google Chrome [open Google Chrome browser with provided URL]
@@ -16,26 +16,88 @@ This [NodeJS](https://nodejs.org/)-based small client helps the following extens
 
 You can find the complete list as well as official IDs in the [config.js](https://github.com/andy-portmen/native-client/blob/master/config.js) file.
 
-How to install
+## Installing
 
-  * Windows: https://www.youtube.com/watch?v=yZAoy8SOd7o
-  * Linux and Mac: https://www.youtube.com/watch?v=2asPoW2gJ-c
+Download the archive for your OS from the [releases page](https://github.com/andy-portmen/native-client/releases), extract it, and run the installer:
 
-How to install using [`npm`](https://github.com/andy-portmen/native-client-npm)
+* **Windows**: double-click `install.bat`
+* **Linux**: `./install.sh`
+* **macOS**: `./install.sh`
+
+The installer opens with the **summary of the defaults** — both browser families, every browser, every product — so most users only confirm **Install now**. Advanced users pick an edit entry first: **browser families**, **products** (per family or per browser) or **advanced IDs**; every edit re-opens with the previous answers as defaults and returns to the updated summary.
+
+| Mode | When | Notes |
+|---|---|---|
+| TUI | a terminal and Node 18+ | checkbox prompts ([@clack/prompts](https://www.npmjs.com/package/@clack/prompts)); `space` toggles, `a` selects/deselects all, `i` inverts |
+| Plain | Node 7.6+ or `--plain` | line-based prompts; answers accept `all`, `none`, numbers/ranges (`1,3,5-8`) or names; works with piped input |
+| Non-interactive | `--yes` or selection flags | no prompts; installs everything by default |
+
+When Node.js is missing (or older than 7.6), the bootstrap downloads and verifies a portable Node.js runtime automatically, then reuses a cached copy on later runs.
+
+### Command-line options
+
+```
+--tui                       force the interactive TUI (checkboxes)
+--plain                     force the line-based plain mode (Node 7.6+)
+-y, --yes                   non-interactive; install everything by default
+--browsers=a,b              only these browsers (keys, names, or family names)
+--products=a,b              only these products (extension IDs or name fragments)
+--advanced                  show the custom extension ID prompts
+--chromium-ids=...          extra Chromium IDs to allow (advanced)
+--firefox-ids=...           extra Firefox IDs to allow (advanced)
+--custom-dir=DIR            root directory for the host application
+--dry-run                   show what would be written, touch nothing
+--list                      list supported browsers and products, then exit
+--log=FILE                  append a JSON report of the installation
+--verbose / --quiet         more or less output
+--no-color                  disable colors
+-h, --help                  help
+--version                   print the version
+
+The bootstrap (install.sh / install.bat) also accepts `--no-cache` (ignore the
+cached Node.js runtime) and `--no-pause` (do not wait for a keypress at the
+end). On macOS and Linux the installer waits for a keypress after it finishes
+when it was launched from a desktop UI, so the summary stays visible.
+```
+
+Examples:
+
+```bash
+./install.sh                          # summary first — Enter installs the defaults
+./install.sh --plain                  # force the line-based mode
+./install.sh --yes                    # install everything, no questions
+./install.sh --browsers=chrome,firefox --products="Open in VLC"
+./install.sh --chromium-ids=abcdefghijklmnopabcdefghijklmnop
+printf '\n' | ./install.sh --plain                    # scripted: install the defaults
+printf 'f\n1\np\ny\n1,2\n1\ni\n' | ./install.sh --plain   # scripted: chrome family only,
+                                                    # per-browser products for Chrome/Chromium
+```
+
+### Custom extension IDs (advanced)
+
+You can allow additional extension IDs that are not in `config.js`. The advanced prompts take two lists, one per manifest format: **Chromium IDs** (32 characters from `[a-p]`, appended to `allowed_origins`) and **Firefox IDs** (GUID or `name@domain`, appended to `allowed_extensions`). Separate multiple IDs with commas or spaces. Only add IDs you trust — every listed ID is allowed to run native commands.
+
+## How to install using [`npm`](https://github.com/andy-portmen/native-client-npm)
 
 ```bash
 npm install native-client
 npm run install --prefix node_modules/native-client
 ```
 
-Notes:
+## Uninstalling
 
-1. On Linux and Mac, installer script only copies node executable if it is not already defined in the PATH environment. Please make sure you have an up-to-date version of NodeJS
-2. On Linux and Mac, you can define custom root directory by adding `--custom-dir=` to the installer script
-  Example: `./install.sh --custom-dir=~/Desktop/`
-3. Removing the native client [Linux and Mac]: As of version 0.2.1, the installer prints all the directories it creates or inserts scripts in. Basically on Linux and Mac, two JSON files are inserted to predefined directories and a root directory is created which contains all the files. To remove the program simply delete the root directory and delete the two generated manifest JSON files. Path to all these files will be printed during installation
-4. Removing the native client [windows]: On Windows OS, a directory is created in the "%LocalAPPData;" and all the files are inserted in this directory. To remove the program, simply delete this directory. Also note that two registry entries are also added so that Chrome, Opera, and Firefox browsers can find the actual executable. Path to these registry entries are also printed during installation. You can use "uninstall.bat" to remove all files and registries.
-5. If you don't remember where the files are, simply run the installer one more time. It just overwrites all the files.
+* **With the installer**: run `./install.sh` (or `install.bat`) and pick **Uninstall** — it removes every manifest, the Flatpak wrappers, the Windows registry entries and the host application, then reports per browser what was removed. On a terminal, `./install.sh --uninstall` does the same without prompts.
+* **Windows**: double-click `uninstall.bat`
+* **Linux/macOS**: run `./uninstall.sh` (or delete `~/.config/com.add0n.node` and the `com.add0n.node.json` manifests printed during installation)
+
+If you don't remember where the files are, simply run the installer again — it overwrites all files and prints every path. `--uninstall --dry-run` shows what would be removed without deleting anything.
+
+## Notes
+
+1. On Linux and macOS, the bootstrap only downloads a Node.js runtime when no suitable Node is in the PATH (7.6+). With Node 18+ you get the checkbox TUI; with 7.6–17 the line-based mode is used.
+2. On Linux and macOS you can define a custom root directory with `--custom-dir=` (e.g. `./install.sh --custom-dir=~/Desktop/`). The installer also offers an alternative directory automatically when the default is not writable.
+3. Downloads are retried and verified against the official `SHASUMS256.txt`. Set `NODE_MIRROR` to a Node.js distribution mirror if nodejs.org is not reachable, or `--no-cache` to ignore the cached runtime.
+4. On Windows the registry entries (`HKCU\...\NativeMessagingHosts\com.add0n.node`) are written per browser by `install.js`; each browser points at its own manifest so per-browser product selections stay independent.
 
 ## OpenBSD
 
@@ -56,3 +118,20 @@ Since Chromium is confined with `unveil(2)`, the native host paths must be added
 
 The installer prints the exactly matching rules at the end of the run, including any `--custom-dir=` overrides.
 
+## Building from source
+
+The release archives are built manually (no CI):
+
+```sh
+npm install          # dev tooling only: @clack/prompts + esbuild
+npm run build:tui    # regenerates the committed installer/tui.bundle.js
+./prepare.sh         # writes dist/linux.zip, dist/mac.zip, dist/windows.zip, dist/src_no_node.zip
+```
+
+`node_modules` is development-only; the packaged installer has zero runtime dependencies. The TUI bundle is committed so a release can be built without npm.
+
+To run the test suite (Node 18+):
+
+```sh
+npm test
+```

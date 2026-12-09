@@ -1,0 +1,14 @@
+{
+  "name": "native-client",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Build-time tooling for the native-client installer (TUI bundle and tests). Not published to npm.",
+  "scripts": {
+    "build:tui": "node build/build-tui.js",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.9.0",
+    "esbuild": "^0.28.2"
+  }
+}

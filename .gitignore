@@ -1,0 +1,21 @@
+# build tooling and outputs (dev-only, never shipped)
+node_modules/
+dist/
+package-lock.json
+
+# release artifacts built by prepare.sh
+*.zip
+*.deb
+
+# accidental HOME droppings from installer test runs (HOME=./ by mistake)
+/.config/
+/.mozilla/
+/.thunderbird/
+/.tor-browser/
+/.waterfox/
+/.librewolf/
+/.var/
+/AppData/
+
+# OS junk
+.DS_Store
