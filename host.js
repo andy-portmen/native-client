@@ -7,7 +7,7 @@ const sprocess = [];
 const sessions = {};
 
 const config = {
-  version: '1.2.0'
+  version: '2.0.0'
 };
 // closing node when parent process is killed
 process.stdin.resume();
