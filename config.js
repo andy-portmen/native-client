@@ -29,6 +29,7 @@ exports.products = {
     {id: 'oofmnabdpcibefadlibdpnnbglcehfpj', name: 'Email Client for Notmuch (Chrome) [By @InBasic]'},
     {id: 'inecincgpaamakbhlafbcofejlpopcga', name: 'Libre Email Client [By @brian-girko]'},
     {id: 'ndeildohebbhipmdpolodagmaneclobe', name: 'Libre VNC Client [By @brian-girko]'},
+    {id: 'ajaoeooonjchiefggdfklepbgdoiplmm', name: 'Libre SSH Agent [By @brian-girko]'},
     {id: 'lhplfipknbnglagbgbfogdaihdcekfga', name: 'Open in Foxit Reader (Chrome) [By @lunu-bounir]'},
     {id: 'balknnpjeohaolphkfhghbaapifbokik', name: 'Open in Onion Browser (Chrome) [By @joue_quroi]'},
     {id: 'hhalgjmpmjelidhhjldondajffjbcmcg', name: 'Open in Firefox (Opera)'},
